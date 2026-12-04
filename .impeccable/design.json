@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T18:00:00.000Z",
+  "title": "Design System: Pixelcode",
+  "extensions": {
+    "colorMeta": {
+      "mat": { "role": "primary", "displayName": "Mat Cobalt", "canonical": "#1c3bd4" },
+      "yellow": { "role": "secondary", "displayName": "Bead Yellow", "canonical": "#ffd23f" },
+      "tray": { "role": "neutral", "displayName": "Tray Cream", "canonical": "#f5f0e4" },
+      "cell": { "role": "neutral", "displayName": "Compartment White", "canonical": "#fffdf7" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#14141b" },
+      "good": { "role": "status", "displayName": "Verified Green", "canonical": "#0b6b36" },
+      "warn": { "role": "status", "displayName": "Caution Amber", "canonical": "#8a4b00" },
+      "bad": { "role": "status", "displayName": "Failure Red", "canonical": "#b0201a" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Wordmark", "purpose": "The Pixelcode wordmark." },
+      "title": { "displayName": "Verdict", "purpose": "Plate titles, such as the scan check." },
+      "url": { "displayName": "Link", "purpose": "The link field, in monospace." }
+    },
+    "shadows": [
+      { "name": "plastic-edge-tray", "value": "0 0.35rem 0 #c9bf9f, 0 1rem 1.6rem rgb(5 15 90 / 0.3)", "purpose": "Tray." },
+      { "name": "plastic-edge-result", "value": "0 0.4rem 0 #c9bf9f, 0 1.2rem 2rem rgb(5 15 90 / 0.3)", "purpose": "Result plate." },
+      { "name": "plastic-edge-board", "value": "inset 0 0 0 2px rgb(255 255 255 / 0.3), 0 0.5rem 0 rgb(5 15 90 / 0.4), 0 1.2rem 2rem rgb(5 15 90 / 0.35)", "purpose": "Frosted frame around the code." },
+      { "name": "key-edge", "value": "0 3px 0 #c9bf9f, 0 6px 10px rgb(60 50 20 / 0.15)", "purpose": "Secondary button resting edge." },
+      { "name": "key-edge-primary", "value": "0 3px 0 #b8890a, 0 6px 10px rgb(60 50 20 / 0.2)", "purpose": "Primary button resting edge." },
+      { "name": "selected-choice", "value": "0 3px 0 #14141b", "purpose": "A chosen option lifts on an ink edge." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "All transitions. Disabled under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "bench-single-column", "value": "max-width: 62rem" },
+      { "name": "sticky-board", "value": "min-width: 62rem and min-height: 50rem" },
+      { "name": "tray-wide (container)", "value": "min-width: 34rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Save PNG, Save SVG and Make it scan.",
+      "html": "<button class=\"ds-btn ds-btn-primary\" type=\"button\">Save PNG</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.9rem; padding: 0.7rem 1.15rem; border: 0; border-radius: 0.85rem; background: #fff; color: #14141b; font: 650 1rem/1.1 system-ui, sans-serif; cursor: pointer; box-shadow: 0 3px 0 #c9bf9f, 0 6px 10px rgb(60 50 20 / 0.15); transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.12s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary { background: #ffd23f; box-shadow: 0 3px 0 #b8890a, 0 6px 10px rgb(60 50 20 / 0.2); } .ds-btn:hover { transform: translateY(-1px); } .ds-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #b8890a; } .ds-btn:focus-visible { outline: 3px solid #1c3bd4; outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet actions such as Upload a picture.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Upload a picture</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 2.9rem; padding: 0.7rem 1.15rem; border: 2px solid #14141b; border-radius: 0.85rem; background: #fff; color: #14141b; font: 650 1rem/1.1 system-ui, sans-serif; cursor: pointer; box-shadow: 0 3px 0 #c9bf9f, 0 6px 10px rgb(60 50 20 / 0.15); transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-secondary:hover { transform: translateY(-1px); } .ds-btn-secondary:active { transform: translateY(2px); box-shadow: 0 1px 0 #c9bf9f; } .ds-btn-secondary:focus-visible { outline: 3px solid #1c3bd4; outline-offset: 3px; }"
+    },
+    {
+      "name": "Choice",
+      "kind": "chip",
+      "refersTo": "choice",
+      "description": "One option in a compartment: shape, pattern, center or size. The chosen one lifts on an ink edge.",
+      "html": "<span class=\"ds-choice\">Tile</span> <span class=\"ds-choice ds-choice-on\">Bead</span>",
+      "css": ".ds-choice { display: inline-grid; place-items: center; min-width: 3.6rem; min-height: 2.75rem; padding: 0.45rem 0.6rem; border: 2px solid transparent; border-radius: 0.8rem; background: #f4efe2; color: #14141b; font: 650 0.9rem/1.2 system-ui, sans-serif; } .ds-choice-on { background: #fff; border-color: #14141b; box-shadow: 0 3px 0 #14141b; }"
+    },
+    {
+      "name": "Scan Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "One stress test in the scan check. A pass is green; a known limit is amber.",
+      "html": "<span class=\"ds-chip\"><span class=\"ds-chip-mark\">&#10003;</span>Small print</span>",
+      "css": ".ds-chip { --chip: #0b6b36; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.7rem 0.25rem 0.5rem; border: 2px solid var(--chip); border-radius: 999px; background: #fff; color: #14141b; font: 600 0.85rem/1.3 system-ui, sans-serif; } .ds-chip-mark { display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--chip); color: #fff; font-size: 0.8rem; font-weight: 800; line-height: 1; }"
+    },
+    {
+      "name": "Link Field",
+      "kind": "input",
+      "refersTo": "link-input",
+      "description": "The one text field: a white field with a hard edge, sitting on the cobalt mat.",
+      "html": "<input class=\"ds-link\" value=\"https://example.com/menu\" aria-label=\"Your link\" />",
+      "css": ".ds-link { width: 100%; padding: 0.85rem 1.1rem; border: 0; border-radius: 0.9rem; background: #fff; color: #14141b; font: 500 1.125rem/1.4 ui-monospace, Menlo, Consolas, monospace; box-shadow: 0 4px 0 rgb(5 15 90 / 0.5), 0 10px 18px rgb(5 15 90 / 0.25); } .ds-link:focus-visible { outline: 3px solid #ffd23f; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Bead Board",
+    "overview": "A cobalt pegboard with a frosted board in the middle and a cream sorting tray of white compartments for the controls. Hard coloured edges give the plastic thickness; yellow marks the way to a finished code; status colour appears only on status.",
+    "keyCharacteristics": [
+      "Hard bottom edge first, soft blur second.",
+      "One cobalt field, one cream tray, one yellow action.",
+      "Round things are pegs and beads; rectangles are trays and tiles.",
+      "Plain language and an honest scan verdict."
+    ],
+    "rules": [
+      { "name": "The One Action Rule", "body": "Yellow marks the step to a finished code: Save PNG, Save SVG and Make it scan. Nothing decorative is yellow.", "section": "colors" },
+      { "name": "The Status Is Earned Rule", "body": "Green appears only after the scan check has decoded the code.", "section": "colors" },
+      { "name": "The Two Voices Rule", "body": "Unbounded for the wordmark and plate titles; the system font for everything else.", "section": "typography" },
+      { "name": "The Plastic Edge Rule", "body": "A raised thing gets a hard coloured edge first and a blur second.", "section": "elevation" }
+    ],
+    "dos": [
+      "Keep Save and the scan verdict in the first desktop viewport.",
+      "Pair every status colour with an icon or a word.",
+      "Keep the focus ring visible: yellow on the mat, cobalt on cream."
+    ],
+    "donts": [
+      "Don't use gradient text, nested cards or coloured left borders.",
+      "Don't add inline styles or scripts; the CSP forbids them."
+    ]
+  }
+}
