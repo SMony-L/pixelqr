@@ -22,7 +22,7 @@ Out of scope: a code that scans on one phone and not another (see "Limits" in th
 
 ## How the app is hardened
 
-See the threat model in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). In short: static files only, no backend and no network access from the page (`connect-src 'none'`), Trusted Types required, no `innerHTML` or `eval` (enforced by a test), strict link and upload validation, three runtime dependencies pinned to exact versions, and `npm audit`, CodeQL and Dependabot in CI.
+See the threat model in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). In short: static files only, no backend and no network access from the page (`connect-src 'none'`), Trusted Types required, no `innerHTML` or `eval` (enforced by a test), strict link and upload validation, three runtime dependencies pinned to exact versions, `npm audit`, CodeQL and Dependabot in CI, GitHub Actions pinned to commit SHAs, and a protected `main` branch that only changes through pull requests with passing checks.
 
 ## Supported versions
 

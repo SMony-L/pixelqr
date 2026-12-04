@@ -65,7 +65,7 @@ A link that cannot fit at the chosen error-correction level throws `QrCapacityEr
 | Hostile uploads (polyglots, decompression bombs, huge dimensions) | Type is decided from magic bytes, not the file name or MIME type. Size is capped at 5 MB and dimensions at 8192 px per side, read from the header before decoding. Only PNG, JPEG, WebP and GIF are accepted. Pixels are reduced to a few dozen colors; the original never leaves the page. |
 | Data exfiltration by a compromised dependency | `connect-src 'none'`, `default-src 'none'`, no third-party origins, fonts self-hosted. |
 | Clickjacking | `frame-ancestors 'none'` and `X-Frame-Options: DENY`. |
-| Supply chain | Three runtime dependencies, exact versions, lockfile committed, `npm audit` and CodeQL in CI, Dependabot for updates. |
+| Supply chain | Three runtime dependencies, exact versions, lockfile committed, `npm audit` and CodeQL (code and workflows) in CI, Dependabot for updates, Actions pinned to commit SHAs, `main` protected by a ruleset. |
 | Abuse of a free service (spam or phishing campaigns through our links) | There are no short links or redirects, so we cannot be used as an open redirector and have nothing to take down. A code points straight at its destination. |
 
 ## Scalability
