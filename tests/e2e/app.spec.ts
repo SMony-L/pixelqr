@@ -59,6 +59,17 @@ test('asset URLs are relative so the build works under a GitHub Pages sub-path',
   for (const ref of refs) expect(ref, `${ref} must not be root-absolute`).toMatch(/^\.\//);
 });
 
+test('the footer states the QR Code trademark and links to the third-party licenses the site serves', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('footer')).toContainText('QR Code is a registered trademark of DENSO WAVE INCORPORATED.');
+  const licenses = page.getByRole('link', { name: 'Licenses' });
+  await expect(licenses).toHaveAttribute('href', './THIRD-PARTY-NOTICES.txt');
+  await licenses.click();
+  await expect(page).toHaveURL(/\/THIRD-PARTY-NOTICES\.txt$/);
+  await expect(page.locator('body')).toContainText('THIRD-PARTY NOTICES');
+  await expect(page.locator('body')).toContainText('Apache License');
+});
+
 test('a typed link is scan-verified, then saves a PNG and an SVG that decode outside the app', async ({ page }, info) => {
   await page.goto('/');
   await page.getByRole('textbox', { name: 'Your link' }).fill(URL_UNDER_TEST);
