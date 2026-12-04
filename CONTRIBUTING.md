@@ -23,7 +23,7 @@ npm run typecheck && npm test && npm run build && npm run test:e2e
 2. **Do not change `src/render/geometry.ts` constants casually.** Bead radius and finder shape decide whether decoders can find the code. See the scan-safety notes in `docs/ARCHITECTURE.md`.
 3. **No HTML-injection sinks.** Build the UI with `h()` from `src/ui/dom.ts` (`createElement`, `textContent`, CSSOM). `innerHTML`, `eval`, `new Function`, inline `style=` and inline handlers are rejected by `tests/unit/security.test.ts`.
 4. **No new network access or third-party origins.** The CSP is `connect-src 'none'`. Change it only in `src/security/csp.ts`; the meta tag, `_headers` and `vercel.json` are checked against it.
-5. **Runtime dependencies need a reason.** Pin exact versions and say what the dependency does that we cannot do in a few lines.
+5. **Runtime dependencies need a reason.** Pin exact versions and say what the dependency does that we cannot do in a few lines. Add its license text to `public/THIRD-PARTY-NOTICES.txt`; `npm test` fails until you do, because the minifier strips license comments from the bundle.
 6. **Keep copy plain.** Say what the check did and what it did not do.
 
 ## Style

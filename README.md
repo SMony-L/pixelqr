@@ -80,4 +80,6 @@ Design notes live in [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md).
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE). The licenses of the code and font the site ships (qrcode-generator, jsQR, Unbounded) are reproduced in [`public/THIRD-PARTY-NOTICES.txt`](public/THIRD-PARTY-NOTICES.txt). The site serves that file next to its index page and links it from the footer.
+
+QR Code is a registered trademark of DENSO WAVE INCORPORATED.

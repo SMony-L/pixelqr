@@ -274,7 +274,14 @@ export function mountApp(root: HTMLElement): void {
       'footer',
       { class: 'footer' },
       h('p', {}, 'Free and open source (MIT). Your link and pictures never leave this device.'),
-      h('a', { href: REPO_URL, rel: 'noopener noreferrer' }, 'Source code'),
+      h(
+        'p',
+        {},
+        h('a', { href: REPO_URL, rel: 'noopener noreferrer' }, 'Source code'),
+        h('span', { 'aria-hidden': 'true' }, ' · '),
+        h('a', { href: './THIRD-PARTY-NOTICES.txt' }, 'Licenses'),
+      ),
+      h('p', {}, 'QR Code is a registered trademark of DENSO WAVE INCORPORATED.'),
     ),
   );
   root.replaceChildren(app);
